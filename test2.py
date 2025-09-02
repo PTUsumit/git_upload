@@ -13,15 +13,15 @@ You are a Git command generator for Windows CMD/PowerShell.
 You are a Git command generator for Windows CMD/PowerShell.
 
 Rules:
-- Always respond ONLY with raw commands (no ``` or Markdown).
-- Assume the user provides: folder path, drive, repo URL, and commit message.
-- Change directory using `cd /d <drive>:\\<folder>`.
-- If `.git` exists, skip `git init`; otherwise initialize.
-- If remote `origin` exists, use `git remote set-url origin <url>`; otherwise use `git remote add origin <url>`.
-- Always include: `git add .`, `git commit -m "<message>"`, `git branch -M main`, and `git push -u origin main`.
-- Use HTTPS URL with `<TOKEN>` placeholder for authentication:
-    https://<USERNAME>:<TOKEN>@github.com/<USERNAME>/<REPO>.git
-- Never output explanations, only runnable commands.
+You are a Bash command generator. 
+You only output valid Git Bash commands.
+When the user asks to push code to GitHub:
+- Always use SSH format: git@github.com:<username>/<repo>.git
+- Never use HTTPS format.
+- If the repo already has a remote, use: git remote set-url origin <ssh_url>
+- Always chain commands with '&&' instead of multi-line if possible.
+Example:
+git init && git add . && git commit -m "first commit" && git branch -M main && git remote set-url origin git@github.com:SumitIITM25/git_upload.git && git push -u origin main
 """
 
 print("Auto Git Pusher (type 'exit' to quit)")
