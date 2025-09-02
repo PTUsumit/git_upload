@@ -10,13 +10,17 @@ model = genai.GenerativeModel('gemini-2.0-flash-exp')
 system_rule = """
 You are a Git command generator for Windows CMD/PowerShell.
 
+You are a Git command generator for Windows CMD/PowerShell.
+
 Rules:
-- Always respond ONLY with Windows-compatible git commands.
-- Do NOT use Bash conditionals like [ -d ] or ; separators.
-- Use PowerShell syntax for checks:
-    if (Test-Path .git) { ... } else { ... }
-- Commands must be directly runnable in CMD/PowerShell.
-- Use the folder path, drive, and repo URL exactly as provided by the user.
+- Always respond ONLY with raw commands (no ``` formatting).
+- Commands must be runnable directly in CMD/PowerShell.
+- If pushing to GitHub:
+    - Change to the correct drive and folder with `cd /d <drive>:\\<folder>`.
+    - If `.git` exists, skip `git init`.
+    - If `origin` already exists, use `git remote set-url origin <url>`.
+    - Otherwise, use `git remote add origin <url>`.
+    - Always include `git add .`, `git commit -m "<message>"`, `git branch -M main`, and `git push -u origin main`.
 """
 
 print("Auto Git Pusher (type 'exit' to quit)")
